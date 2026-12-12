@@ -17,6 +17,6 @@ A clean, ready-to-deploy setup to host **Mangal Regular** (`Mangal Regular.ttf`)
 ## Deploy to Vercel + jsDelivr CDN
 1. Create a public GitHub repository (e.g. `mangal-regular-font`) under `mohdumarbutt` and push all files in this folder.
 2. **jsDelivr CDN** is automatically live as soon as the repo is public:
-   - Font URL: `https://cdn.jsdelivr.net/gh/mohdumarbutt/mangal-regular-font@main/Mangal%20Regular.ttf`
-   - CSS URL: `https://cdn.jsdelivr.net/gh/mohdumarbutt/mangal-regular-font@main/mangal-regular.css`
+   - Font URL: `https://cdn.jsdelivr.net/gh/mohdumarbutt/mangal-font@main/Mangal%20Regular.ttf`
+   - CSS URL: `https://cdn.jsdelivr.net/gh/mohdumarbutt/mangal-font@main/mangal-regular.css`
 3. **Vercel Frontend & Edge CDN**: Import the GitHub repository into [Vercel](https://vercel.com/new) (Framework Preset: **Other**, Output Directory: `.`) and deploy. `vercel.json` automatically adds `Access-Control-Allow-Origin: *` so other websites can also load the font directly from your Vercel URL.
