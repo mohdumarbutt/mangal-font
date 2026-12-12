@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangal Regular (मंगल रेगुलर) — Hindi Font Showcase &amp; CDN by Umar Butt</title>
+  <meta name="description" content="Mangal Regular — A clean Devanagari TrueType font for Hindi writing, hosted on Vercel and served globally via jsDelivr CDN. Credits: Umar Butt." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Primary Font Declaration — expects "Mangal Regular.ttf" in the root directory */
+    @font-face {
+      font-family: 'Mangal Regular';
+      src: url('./Mangal%20Regular.ttf') format('truetype'),
+           url('./Mangal Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-page: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3ede2;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border-soft: #e7dfd1;
+      --accent: #c2410c;
+      --accent-gold: #d97706;
+      --accent-soft: #ffedd5;
+    }
+
+    html.dark {
+      --bg-page: #0f1117;
+      --bg-card: #181b24;
+      --bg-subtle: #202430;
+      --text-main: #f5f5f4;
+      --text-muted: #a8a29e;
+      --border-soft: #2b3040;
+      --accent: #fb923c;
+      --accent-gold: #fbbf24;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mangal {
+      font-family: 'Mangal Regular', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .subtle-surface {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Decorative Devanagari / Mandala-inspired subtle hero pattern */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(217, 119, 6, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(194, 65, 12, 0.10), transparent 38%),
+        radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .decorative-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .decorative-divider::before,
+    .decorative-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-soft), transparent);
+    }
+
+    /* Custom range slider */
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-200 selection:text-orange-950">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 85%, transparent); border-color: var(--border-soft);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mangal text-xl font-semibold text-white shadow-sm" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+          मं
+        </span>
+        <div class="leading-tight">
+          <span class="font-bold tracking-tight text-sm sm:text-base block">Mangal Regular</span>
+          <span class="text-[11px] block" style="color: var(--text-muted);">Devanagari Font &amp; CDN</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--text-muted);">
+        <a href="#playground" class="hover:text-orange-600 transition-colors">Type Tester</a>
+        <a href="#glyphs" class="hover:text-orange-600 transition-colors">Glyphs</a>
+        <a href="#cdn" class="hover:text-orange-600 transition-colors">jsDelivr &amp; Vercel CDN</a>
+        <a href="#credits" class="hover:text-orange-600 transition-colors">Credits</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border text-sm transition-colors hover:border-orange-500/60" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="./Mangal%20Regular.ttf" download="Mangal Regular.ttf" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white shadow-sm transition-transform active:scale-95" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download .TTF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-pattern border-b py-14 sm:py-20" style="border-color: var(--border-soft);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase" style="background-color: var(--accent-soft); color: var(--accent);">
+              <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+              Devanagari Script • Hindi Writing • Open CDN
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-mangal text-5xl sm:text-6xl lg:text-7xl leading-tight tracking-normal">
+                मंगल रेगुलर
+              </h1>
+              <p class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Mangal Regular — Crisp Hindi Typography for the Web
+              </p>
+              <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-muted);">
+                A dedicated Devanagari TrueType typeface crafted for clear, balanced Hindi reading and writing. Self-hosted on <strong class="font-semibold" style="color: var(--text-main);">Vercel</strong> and distributed globally via <strong class="font-semibold" style="color: var(--text-main);">jsDelivr CDN</strong>.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#cdn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white shadow-md transition-all hover:opacity-95 active:scale-95" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                Get CDN Embed Code
+              </a>
+              <a href="#playground" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border transition-colors hover:border-orange-500/60" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+                <i data-lucide="type" class="w-4 h-4"></i>
+                Try Live Type Tester
+              </a>
+              <span id="fontStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium subtle-surface">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Checking font file...
+              </span>
+            </div>
+          </div>
+
+          <!-- Decorative Specimen Card -->
+          <div class="lg:col-span-5">
+            <div class="card-surface rounded-2xl p-6 sm:p-7 shadow-xl relative overflow-hidden">
+              <div class="absolute -right-8 -top-10 font-mangal text-[180px] leading-none opacity-[0.04] pointer-events-none select-none">
+                अ
+              </div>
+              <div class="flex items-center justify-between text-xs font-medium pb-4 mb-5 border-b" style="border-color: var(--border-soft); color: var(--text-muted);">
+                <span>SPECIMEN PREVIEW</span>
+                <span class="font-mono-code">Mangal Regular.ttf</span>
+              </div>
+              <p class="font-mangal text-2xl sm:text-3xl leading-relaxed mb-6">
+                "साहित्य, विज्ञान और संवाद की भाषा — सुंदर देवनागरी अक्षरों में।"
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 text-xs">
+                <div class="subtle-surface rounded-xl p-3">
+                  <span class="block text-[11px]" style="color: var(--text-muted);">Glyph Count</span>
+                  <span class="font-bold text-sm mt-0.5 block">675 Glyphs</span>
+                </div>
+                <div class="subtle-surface rounded-xl p-3">
+                  <span class="block text-[11px]" style="color: var(--text-muted);">File Size</span>
+                  <span class="font-bold text-sm mt-0.5 block">140.5 KB (.ttf)</span>
+                </div>
+                <div class="subtle-surface rounded-xl p-3">
+                  <span class="block text-[11px]" style="color: var(--text-muted);">Shaping Tables</span>
+                  <span class="font-bold text-sm mt-0.5 block">GSUB / GPOS</span>
+                </div>
+                <div class="subtle-surface rounded-xl p-3">
+                  <span class="block text-[11px]" style="color: var(--text-muted);">Units / Em</span>
+                  <span class="font-bold text-sm mt-0.5 block">2048 UPM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Type Tester -->
+    <section id="playground" class="py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Interactive Playground</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Live Hindi Type Tester</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="headline" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors hover:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+              Headline
+            </button>
+            <button type="button" data-preset="paragraph" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors hover:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+              Paragraph
+            </button>
+            <button type="button" data-preset="conjuncts" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors hover:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+              Conjuncts &amp; Matras
+            </button>
+            <button type="button" data-preset="numerals" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors hover:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+              Numerals (०–९)
+            </button>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-2xl overflow-hidden shadow-sm">
+          <!-- Controls Toolbar -->
+          <div class="p-4 sm:p-5 border-b grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span>Font Size</span>
+                <span id="fontSizeVal" class="font-mono-code">36px</span>
+              </div>
+              <input id="fontSizeSlider" type="range" min="16" max="88" value="36" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span>Line Height</span>
+                <span id="lineHeightVal" class="font-mono-code">1.55</span>
+              </div>
+              <input id="lineHeightSlider" type="range" min="1.1" max="2.3" step="0.05" value="1.55" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span>Alignment</span>
+                <span id="alignVal" class="font-mono-code uppercase">Left</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" data-align="left" class="align-btn flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors" style="border-color: var(--accent); background-color: var(--accent-soft); color: var(--accent);">Left</button>
+                <button type="button" data-align="center" class="align-btn flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors" style="border-color: var(--border-soft); background-color: var(--bg-card);">Center</button>
+                <button type="button" data-align="right" class="align-btn flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors" style="border-color: var(--border-soft); background-color: var(--bg-card);">Right</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium mb-1.5">Canvas Swatch</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-swatch="default" title="Default" class="swatch-btn w-7 h-7 rounded-full border-2 border-orange-500" style="background: var(--bg-card);"></button>
+                <button type="button" data-swatch="parchment" title="Warm Parchment" class="swatch-btn w-7 h-7 rounded-full border" style="background: #fef3c7; border-color: #d97706;"></button>
+                <button type="button" data-swatch="ink" title="Deep Ink" class="swatch-btn w-7 h-7 rounded-full border" style="background: #111827; border-color: #4b5563;"></button>
+                <button type="button" data-swatch="saffron" title="Saffron Accent" class="swatch-btn w-7 h-7 rounded-full border" style="background: #7c2d12; border-color: #fb923c;"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Hindi Textarea -->
+          <div id="testerCanvas" class="p-6 sm:p-8 transition-colors">
+            <textarea
+              id="typeTesterInput"
+              rows="4"
+              spellcheck="false"
+              class="w-full bg-transparent border-0 focus:outline-none resize-y font-mangal"
+              style="font-size: 36px; line-height: 1.55; text-align: left;"
+              aria-label="Live Hindi font preview input"
+            >देवनागरी लिपि की सुंदरता और स्पष्टता का अनुभव करें — मंगल रेगुलर के साथ।
+क ख ग घ ङ • च छ ज झ ञ • ० १ २ ३ ४ ५ ६ ७ ८ ९</textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Character & Glyph Explorer -->
+    <section id="glyphs" class="py-14 sm:py-16 border-t" style="border-color: var(--border-soft);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Character Map</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Devanagari Glyph Showcase</h2>
+            <p class="text-sm mt-1" style="color: var(--text-muted);">Click any character to inspect its Unicode point and copy it to your clipboard.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 p-1 rounded-xl subtle-surface">
+            <button type="button" data-glyph-tab="vowels" class="glyph-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors text-white" style="background-color: var(--accent);">स्वर (Vowels)</button>
+            <button type="button" data-glyph-tab="consonants" class="glyph-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">व्यंजन (Consonants)</button>
+            <button type="button" data-glyph-tab="matras" class="glyph-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">मात्राएँ (Matras)</button>
+            <button type="button" data-glyph-tab="numerals" class="glyph-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">अंक व चिह्न (Numerals)</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div id="glyphGrid" class="lg:col-span-8 grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2.5">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Selected Glyph Inspector -->
+          <div class="lg:col-span-4 card-surface rounded-2xl p-6 text-center sticky top-24">
+            <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Glyph Inspector</span>
+            <div id="inspectorChar" class="font-mangal text-8xl my-6 leading-none select-all">अ</div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between py-2 border-t" style="border-color: var(--border-soft);">
+                <span style="color: var(--text-muted);">Unicode</span>
+                <span id="inspectorCode" class="font-mono-code font-medium">U+0905</span>
+              </div>
+              <div class="flex justify-between py-2 border-t" style="border-color: var(--border-soft);">
+                <span style="color: var(--text-muted);">Category</span>
+                <span id="inspectorCat" class="font-medium">Devanagari Vowel</span>
+              </div>
+            </div>
+            <button id="copyInspectorBtn" type="button" class="mt-4 w-full py-2.5 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-95" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+              Copy Character
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CDN & Deployment Integration Section -->
+    <section id="cdn" class="py-14 sm:py-16 border-t" style="border-color: var(--border-soft);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">Global Delivery</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Serve via jsDelivr CDN &amp; Vercel</h2>
+          <p class="text-sm sm:text-base mt-2 leading-relaxed" style="color: var(--text-muted);">
+            Push this repository to GitHub to unlock free global delivery through <strong style="color: var(--text-main);">jsDelivr</strong>, and deploy to <strong style="color: var(--text-main);">Vercel</strong> with <code class="font-mono-code text-xs px-1.5 py-0.5 rounded subtle-surface">vercel.json</code> CORS headers so both URLs work as fast edge CDNs.
+          </p>
+        </div>
+
+        <!-- Customizer Inputs -->
+        <div class="card-surface rounded-2xl p-5 sm:p-6 grid sm:grid-cols-3 gap-4">
+          <div>
+            <label for="ghUserInput" class="block text-xs font-semibold mb-1.5">GitHub Username</label>
+            <input id="ghUserInput" type="text" value="mohdumarbutt" class="w-full px-3.5 py-2 rounded-xl text-sm border font-mono-code focus:outline-none focus:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-subtle);" />
+          </div>
+          <div>
+            <label for="ghRepoInput" class="block text-xs font-semibold mb-1.5">GitHub Repository Name</label>
+            <input id="ghRepoInput" type="text" value="mangal-regular-font" class="w-full px-3.5 py-2 rounded-xl text-sm border font-mono-code focus:outline-none focus:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-subtle);" />
+          </div>
+          <div>
+            <label for="ghBranchInput" class="block text-xs font-semibold mb-1.5">Branch / Tag</label>
+            <input id="ghBranchInput" type="text" value="main" class="w-full px-3.5 py-2 rounded-xl text-sm border font-mono-code focus:outline-none focus:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-subtle);" />
+          </div>
+        </div>
+
+        <!-- Generated CDN Snippets -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- jsDelivr CSS @font-face -->
+          <div class="card-surface rounded-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">jsDelivr</span>
+                <span class="text-xs font-semibold">CSS @font-face Snippet</span>
+              </div>
+              <button type="button" data-copy-target="codeJsDelivrCss" class="copy-code-btn inline-flex items-center gap-1 text-xs font-semibold hover:text-orange-600">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+            </div>
+            <pre id="codeJsDelivrCss" class="p-5 text-xs font-mono-code overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <!-- HTML Embed -->
+          <div class="card-surface rounded-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-orange-500/15 text-orange-600 dark:text-orange-400">HTML</span>
+                <span class="text-xs font-semibold">Direct Stylesheet / Preload</span>
+              </div>
+              <button type="button" data-copy-target="codeHtmlEmbed" class="copy-code-btn inline-flex items-center gap-1 text-xs font-semibold hover:text-orange-600">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+            </div>
+            <pre id="codeHtmlEmbed" class="p-5 text-xs font-mono-code overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <!-- Direct CDN URLs -->
+          <div class="card-surface rounded-2xl overflow-hidden lg:col-span-2">
+            <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">
+              <span class="text-xs font-semibold">Direct Font File CDN URLs (jsDelivr &amp; Vercel)</span>
+              <button type="button" data-copy-target="codeDirectUrls" class="copy-code-btn inline-flex items-center gap-1 text-xs font-semibold hover:text-orange-600">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Both
+              </button>
+            </div>
+            <pre id="codeDirectUrls" class="p-5 text-xs font-mono-code overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer & Designer Credits (Umar Butt) -->
+    <section id="credits" class="py-14 sm:py-20 border-t" style="border-color: var(--border-soft);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="decorative-divider mb-10 text-xs font-semibold uppercase tracking-widest" style="color: var(--text-muted);">
+          Developer &amp; Designer Credits
+        </div>
+
+        <div class="card-surface rounded-3xl p-6 sm:p-10 shadow-lg">
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-4 flex flex-col items-center text-center">
+              <div class="p-1.5 rounded-full shadow-md" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+                <img
+                  src="https://i.ibb.co/fYy6FcL0/my-profile-pic.png"
+                  onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/116645132?v=4';"
+                  alt="Mohd Umar Butt"
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover bg-stone-200"
+                />
+              </div>
+              <h3 class="text-xl font-bold mt-4">Mohd Umar Butt</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider mt-0.5" style="color: var(--accent);">Developer &amp; Designer</p>
+              <a href="https://orcid.org/0009-0005-4495-314X" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-[11px] font-mono-code px-2.5 py-1 rounded-full subtle-surface hover:border-orange-500 transition-colors">
+                ORCID: 0009-0005-4495-314X
+              </a>
+            </div>
+
+            <div class="md:col-span-8 space-y-5">
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+                <strong style="color: var(--text-main);">Umar Butt</strong> is a full-stack web and app developer skilled in Python, JavaScript, C++, and HTML/CSS—building scalable applications from frontend to backend with a passion for innovative AI technology and accessible multilingual typography.
+              </p>
+
+              <!-- Social Links -->
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider mb-2.5" style="color: var(--text-muted);">Connect</span>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://github.com/mohdumarbutt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium subtle-surface hover:border-orange-500 transition-colors">
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+                  </a>
+                  <a href="https://www.linkedin.com/in/mohdumarbutt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium subtle-surface hover:border-orange-500 transition-colors">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+                  </a>
+                  <a href="https://www.instagram.com/theumar_3x" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium subtle-surface hover:border-orange-500 transition-colors">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                  </a>
+                  <a href="https://www.youtube.com/@mohdumarbutt_official" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium subtle-surface hover:border-orange-500 transition-colors">
+                    <i data-lucide="youtube" class="w-3.5 h-3.5"></i> YouTube
+                  </a>
+                  <a href="https://www.facebook.com/mohdumarbuttofficial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium subtle-surface hover:border-orange-500 transition-colors">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i> Facebook
+                  </a>
+                </div>
+              </div>
+
+              <!-- Support / Funding -->
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider mb-2.5" style="color: var(--text-muted);">Support &amp; Sponsorship</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="https://buymeacoffee.com/umarbutt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-stone-950 hover:bg-amber-300 transition-colors shadow-sm">
+                    <i data-lucide="coffee" class="w-3.5 h-3.5"></i> Buy Me a Coffee
+                  </a>
+                  <a href="https://github.com/sponsors/mohdumarbutt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-95 shadow-sm" style="background: linear-gradient(135deg, #c2410c, #d97706);">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i> GitHub Sponsors
+                  </a>
+                  <a href="https://thanks.dev/e/gh/mohdumarbutt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border transition-colors hover:border-orange-500" style="border-color: var(--border-soft); background-color: var(--bg-card);">
+                    Thanks.dev
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-8 text-center text-xs" style="border-color: var(--border-soft); color: var(--text-muted);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>Mangal Regular (<span class="font-mangal">मंगल रेगुलर</span>) — Hosted on Vercel &amp; jsDelivr CDN.</p>
+      <p>Designed &amp; Developed by <a href="https://github.com/mohdumarbutt" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2 hover:text-orange-600">Umar Butt</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-lg bg-stone-900 dark:bg-stone-100 dark:text-stone-900">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    (function () {
+      // Initialize Lucide icons if loaded
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      try {
+        if (localStorage.getItem('mangal_theme') === 'dark') {
+          htmlEl.classList.add('dark');
+        }
+      } catch (_) {}
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('mangal_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        } catch (_) {}
+      });
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden', 'toast-enter');
+        void toastEl.offsetWidth;
+        toastEl.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label || 'Copied to clipboard!')).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(label || 'Copied to clipboard!'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Font Load Status Check
+      const statusBadge = document.getElementById('fontStatusBadge');
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const loaded = Array.from(document.fonts).some(f => f.family.replace(/['"]/g, '') === 'Mangal Regular' && f.status === 'loaded');
+          if (loaded) {
+            statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Mangal Regular.ttf Loaded';
+          } else {
+            statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Place Mangal Regular.ttf in root';
+          }
+        });
+      }
+
+      // Live Type Tester Controls
+      const inputEl = document.getElementById('typeTesterInput');
+      const testerCanvas = document.getElementById('testerCanvas');
+      const sizeSlider = document.getElementById('fontSizeSlider');
+      const sizeVal = document.getElementById('fontSizeVal');
+      const lhSlider = document.getElementById('lineHeightSlider');
+      const lhVal = document.getElementById('lineHeightVal');
+      const alignVal = document.getElementById('alignVal');
+
+      sizeSlider.addEventListener('input', () => {
+        inputEl.style.fontSize = sizeSlider.value + 'px';
+        sizeVal.textContent = sizeSlider.value + 'px';
+      });
+
+      lhSlider.addEventListener('input', () => {
+        inputEl.style.lineHeight = lhSlider.value;
+        lhVal.textContent = lhSlider.value;
+      });
+
+      document.querySelectorAll('.align-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const align = btn.dataset.align;
+          inputEl.style.textAlign = align;
+          alignVal.textContent = align;
+          document.querySelectorAll('.align-btn').forEach(b => {
+            b.style.borderColor = 'var(--border-soft)';
+            b.style.backgroundColor = 'var(--bg-card)';
+            b.style.color = 'var(--text-main)';
+          });
+          btn.style.borderColor = 'var(--accent)';
+          btn.style.backgroundColor = 'var(--accent-soft)';
+          btn.style.color = 'var(--accent)';
+        });
+      });
+
+      const presets = {
+        headline: 'सत्यमेव जयते — मंगल रेगुलर के साथ सुंदर हिंदी टाइपोग्राफी।',
+        paragraph: 'देवनागरी लिपि भारत की प्रमुख लिपियों में से एक है। मंगल रेगुलर फ़ॉन्ट स्पष्ट अक्षरों, संतुलित मात्राओं और सहज पठनीयता के लिए जाना जाता है।',
+        conjuncts: 'क्ष त्र ज्ञ श्र द्य द्व त्त क्त स्त प्त ह्म — का कि की कु कू कृ के कै को कौ कं कः',
+        numerals: '० १ २ ३ ४ ५ ६ ७ ८ ९ • ₹ १०० • १,२३,४५६.७८ • । ॥ ॐ'
+      };
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          inputEl.value = presets[btn.dataset.preset] || presets.headline;
+        });
+      });
+
+      const swatches = {
+        default: { bg: '', color: '' },
+        parchment: { bg: '#fef3c7', color: '#451a03' },
+        ink: { bg: '#111827', color: '#f9fafb' },
+        saffron: { bg: '#7c2d12', color: '#fff7ed' }
+      };
+
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = swatches[btn.dataset.swatch] || swatches.default;
+          testerCanvas.style.backgroundColor = s.bg;
+          inputEl.style.color = s.color;
+        });
+      });
+
+      // Glyph Explorer
+      const glyphData = {
+        vowels: {
+          label: 'Devanagari Vowel',
+          chars: ['अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ','अं','अः']
+        },
+        consonants: {
+          label: 'Devanagari Consonant',
+          chars: ['क','ख','ग','घ','ङ','च','छ','ज','झ','ञ','ट','ठ','ड','ढ','ण','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','क्ष','त्र','ज्ञ']
+        },
+        matras: {
+          label: 'Vowel Sign / Matra',
+          chars: ['का','कि','की','कु','कू','कृ','के','कै','को','कौ','कं','कः','क्']
+        },
+        numerals: {
+          label: 'Devanagari Numeral / Symbol',
+          chars: ['०','१','२','३','४','५','६','७','८','९','।','॥','₹','ॐ']
+        }
+      };
+
+      const glyphGrid = document.getElementById('glyphGrid');
+      const inspectorChar = document.getElementById('inspectorChar');
+      const inspectorCode = document.getElementById('inspectorCode');
+      const inspectorCat = document.getElementById('inspectorCat');
+      const copyInspectorBtn = document.getElementById('copyInspectorBtn');
+      let currentInspectChar = 'अ';
+
+      function getUnicodeStr(str) {
+        return Array.from(str).map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
+      }
+
+      function renderGlyphs(tabKey) {
+        const group = glyphData[tabKey] || glyphData.vowels;
+        glyphGrid.innerHTML = '';
+        group.chars.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'card-surface rounded-xl py-4 px-2 flex flex-col items-center justify-center hover:border-orange-500 hover:-translate-y-0.5 transition-all';
+          btn.innerHTML = `<span class="font-mangal text-3xl leading-none mb-1.5">${ch}</span><span class="font-mono-code text-[10px]" style="color: var(--text-muted);">${getUnicodeStr(ch).split(' ')[0]}</span>`;
+          btn.addEventListener('click', () => {
+            currentInspectChar = ch;
+            inspectorChar.textContent = ch;
+            inspectorCode.textContent = getUnicodeStr(ch);
+            inspectorCat.textContent = group.label;
+            copyText(ch, `Copied "${ch}"`);
+          });
+          glyphGrid.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('.glyph-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.glyph-tab-btn').forEach(b => {
+            b.style.backgroundColor = 'transparent';
+            b.style.color = 'var(--text-main)';
+          });
+          btn.style.backgroundColor = 'var(--accent)';
+          btn.style.color = '#ffffff';
+          renderGlyphs(btn.dataset.glyphTab);
+        });
+      });
+
+      copyInspectorBtn.addEventListener('click', () => copyText(currentInspectChar, `Copied "${currentInspectChar}"`));
+      renderGlyphs('vowels');
+
+      // CDN Generator
+      const ghUserInput = document.getElementById('ghUserInput');
+      const ghRepoInput = document.getElementById('ghRepoInput');
+      const ghBranchInput = document.getElementById('ghBranchInput');
+      const codeJsDelivrCss = document.getElementById('codeJsDelivrCss');
+      const codeHtmlEmbed = document.getElementById('codeHtmlEmbed');
+      const codeDirectUrls = document.getElementById('codeDirectUrls');
+
+      function updateCdnSnippets() {
+        const user = (ghUserInput.value || 'mohdumarbutt').trim();
+        const repo = (ghRepoInput.value || 'mangal-regular-font').trim();
+        const branch = (ghBranchInput.value || 'main').trim();
+
+        const jsdelivrFontUrl = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${branch}/Mangal%20Regular.ttf`;
+        const jsdelivrCssUrl = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${branch}/mangal-regular.css`;
+        const vercelFontUrl = `https://${repo}.vercel.app/Mangal%20Regular.ttf`;
+
+        codeJsDelivrCss.textContent =
+`@font-face {
+  font-family: 'Mangal Regular';
+  src: url('${jsdelivrFontUrl}') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hindi-text {
+  font-family: 'Mangal Regular', sans-serif;
+}`;
+
+        codeHtmlEmbed.textContent =
+`<!-- Option 1: Load CSS directly via jsDelivr CDN -->
+<link rel="stylesheet" href="${jsdelivrCssUrl}" />
+
+<!-- Option 2: Preload font for faster rendering -->
+<link rel="preload" href="${jsdelivrFontUrl}" as="font" type="font/ttf" crossorigin />`;
+
+        codeDirectUrls.textContent =
+`jsDelivr CDN: ${jsdelivrFontUrl}
+Vercel Edge:  ${vercelFontUrl}`;
+      }
+
+      [ghUserInput, ghRepoInput, ghBranchInput].forEach(inp => inp.addEventListener('input', updateCdnSnippets));
+      updateCdnSnippets();
+
+      document.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (target) copyText(target.textContent, 'Snippet copied to clipboard!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
